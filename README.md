@@ -1,5 +1,5 @@
 # 🏨 API de Reservas de Habitaciones — BookingYa
-[![BookingYa CI](https://github.com/TU_USUARIO/TU_REPOSITORIO/actions/workflows/pipeline.yml/badge.svg)](https://github.com/TU_USUARIO/TU_REPOSITORIO/actions)
+[![BookingYa CI](https://github.com/Katsu5/https://github.com/Katsu5/ReservaYa.git/actions/workflows/pipeline.yml/badge.svg)](https://github.com/TU_USUARIO/TU_REPOSITORIO/actions)
 
 Apache-2.0 license  
 Build • Java • Spring Boot • Dockerized
