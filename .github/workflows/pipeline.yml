@@ -1,0 +1,38 @@
+name: BookingYa CI Pipeline (Fases 1 y 2)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Run Tests (TDD & BDD/Serenity)
+      # Ejecuta TDD (surefire) y luego BDD (failsafe) junto con Serenity reports.
+      # La base de datos H2 levantará automáticamente en memoria como está 
+      # configurado en los tests de Spring Boot, sin requerir servicios extra.
+      run: mvn clean verify
+      
+    - name: Upload Serenity Report (Evidence)
+      # Esto permite descargar el reporte visual de las pruebas BDD
+      # desde la interfaz web de GitHub Actions si el paso anterior tiene éxito.
+      uses: actions/upload-artifact@v4
+      if: always() # Queremos el reporte incluso si un test falló
+      with:
+        name: serenity-report
+        path: target/site/serenity/
+        retention-days: 14

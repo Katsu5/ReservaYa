@@ -1,0 +1,15 @@
+{
+  "name": "bookingya-atdd",
+  "version": "1.0.0",
+  "description": "Pruebas de Aceptación ATDD para BookingYa con Playwright + TypeScript",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0"
+  }
+}
